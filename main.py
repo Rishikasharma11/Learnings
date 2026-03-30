@@ -77,8 +77,35 @@ class Item(BaseModel):
     price : float
 
 @app.post("/items/")
-def creat_item(item : Item):
+def create_item(item : Item):
     return {
         "message" : "Item created successfully",
         "data" : item
+    }
+
+class Product(BaseModel):
+    color : str
+    size : str 
+
+@app.post("/products/")
+def get_prodcut_details(product: Product):
+    return {
+        "message" : "Thanks for purchasing",
+        "data" : product
+    }
+
+
+# =======================PUT=======================
+from pydantic import BaseModel
+from typing import Optional
+
+class UserUpdate(BaseModel):
+    name : str
+    age : int
+
+@app.put("/users/{user_id}")
+def update_user(user_id: int, user: UserUpdate):
+    return {
+        "message" : "User updated successfuly",
+        "user_id" : 
     }
